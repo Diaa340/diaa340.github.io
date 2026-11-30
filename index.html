@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diaa Abuhani</title>
+<meta name="description" content="Diaa Addeen Abuhani: machine learning for Earth observation, urban heat and biodiversity. MBZUAI · previously MIT Senseable City Lab and AUS.">
+<meta property="og:title" content="Diaa Abuhani">
+<meta property="og:description" content="Latent world models for Earth observation, calibrated EO decision models, shade-aware cities and label-free tree biodiversity mapping.">
+<meta property="og:url" content="https://diaa340.github.io/">
+<meta name="theme-color" content="#050a14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='22' fill='none' stroke='%234c8dff' stroke-width='5'/><circle cx='50' cy='14' r='6' fill='%23a9d4ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a14; --bg2:#08111f; --panel:#0b1628; --line:rgba(170,200,255,.10); --line2:rgba(170,200,255,.2);
+  --ink:#e8f0ff; --ink2:#a3b3cf; --ink3:#66789a;
+  --blue:#4c8dff; --blue-hi:#7aa9ff; --sky:#8fd0ff; --ice:#cfe4ff; --deep:#1e40af; --indigo:#6f74f0; --steel:#5b6f94;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(900px 600px at 85% -10%,rgba(76,141,255,.10),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(111,116,240,.08),transparent 60%)}
+a{color:inherit}
+::selection{background:var(--blue);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(5,10,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:1.45rem;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--blue)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;font-size:.86rem;color:var(--ink2);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#globe{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:min(82vh,64vw);height:min(82vh,64vw)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 15% 50%,var(--bg) 30%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;font-size:.8rem;color:var(--ink2);margin-bottom:28px;background:rgba(11,22,40,.6)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(76,141,255,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(76,141,255,0)}100%{box-shadow:0 0 0 0 rgba(76,141,255,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,8.4vw,7.2rem);line-height:.95;letter-spacing:-.02em}
+h1 em{font-style:italic;background:linear-gradient(90deg,var(--sky),var(--blue) 55%,var(--indigo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:560px;margin-top:26px;font-size:1.12rem;color:var(--ink2)}
+.lede b{color:var(--ink);font-weight:500}
+.rotator{display:inline-block;color:var(--sky);border-bottom:1px dashed rgba(143,208,255,.5);min-width:2ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;text-decoration:none;font-size:.92rem;font-weight:500;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 30px -10px rgba(76,141,255,.7)}
+.btn.primary:hover{background:var(--blue-hi)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:34px;margin-top:64px}
+.hero-meta div{border-left:1px solid var(--line2);padding-left:14px}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2}
+.scroll-hint span{display:block;width:1px;height:46px;background:linear-gradient(var(--blue),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sections */
+section{padding:120px 0;position:relative}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;letter-spacing:-.015em}
+h2 em{color:var(--blue-hi)}
+.sec-head p{max-width:420px;color:var(--ink2)}
+.sec-head p a{color:var(--sky)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+.about p{font-size:1.15rem;color:var(--ink2);margin-bottom:18px}
+.about p b{color:var(--ink);font-weight:500}
+.themes{display:grid;gap:12px}
+.theme{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:border-color .25s,transform .25s}
+.theme:hover{border-color:var(--line2);transform:translateX(4px)}
+.theme i{font-style:normal;font-size:1.3rem;line-height:1.3}
+.theme h4{font-weight:500;font-size:1rem}
+.theme span{font-size:.88rem;color:var(--ink3)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;grid-column:span 6;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover{border-color:rgba(76,141,255,.45);transform:translateY(-4px);box-shadow:0 20px 60px -30px rgba(76,141,255,.5)}
+.card.wide{grid-column:span 12;flex-direction:row}
+.card.wide .viz{flex:1.1;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .body{flex:1}
+.viz{position:relative;height:250px;border-bottom:1px solid var(--line);overflow:hidden;background:#060d1a}
+.viz svg,.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;top:16px;left:16px;z-index:2;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:rgba(5,10,20,.75);border:1px solid var(--line2);color:var(--ink2)}
+.body{padding:28px 28px 26px;display:flex;flex-direction:column;flex:1}
+.body h3{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1;margin-bottom:6px}
+.body .sub{font-size:.95rem;color:var(--sky);margin-bottom:14px}
+.body p{color:var(--ink2);font-size:.96rem}
+.body p b{color:var(--ink);font-weight:500}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:20px 0 4px}
+.stats div strong{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--ink)}
+.stats div{font-size:.78rem;color:var(--ink3);max-width:130px;line-height:1.35}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.chips span{font-size:.74rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
+.links{display:flex;gap:16px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
+.links a{font-size:.88rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--blue);padding-bottom:1px}
+.links a:hover{color:var(--sky)}
+
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.mini{display:block;text-decoration:none;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);transition:border-color .25s,transform .25s}
+.mini:hover{border-color:var(--blue);transform:translateY(-3px)}
+.mini h4{font-weight:500;margin:8px 0 6px;font-size:1.02rem}
+.mini p{font-size:.88rem;color:var(--ink3)}
+
+/* pubs */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font:inherit;font-size:.8rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pubs{border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:80px 1fr auto;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background .2s}
+.pub:hover{background:linear-gradient(90deg,transparent,rgba(76,141,255,.05),transparent)}
+.pub[hidden]{display:none}
+.pub .yr{font-family:var(--serif);font-size:1.4rem;color:var(--ink3)}
+.pub h4{font-weight:500;font-size:1.02rem;line-height:1.4}
+.pub .au{font-size:.86rem;color:var(--ink3);margin-top:4px}
+.pub .au b{color:var(--ink2);font-weight:500}
+.pub .venue{font-style:italic;font-family:var(--serif);font-size:1.05rem;color:var(--blue-hi);margin-top:4px}
+.pub .pl{display:flex;gap:8px;align-items:center}
+.pub .pl a,.pub .pl span{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:5px 9px;border:1px solid var(--line2);border-radius:6px;white-space:nowrap}
+.pub .pl span{border-color:transparent;color:var(--ink3)}
+.pub .pl a:hover{border-color:var(--blue);color:var(--sky)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);margin-top:10px}
+.tl div{padding:22px 22px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl div.now::before{background:var(--blue);box-shadow:0 0 0 4px rgba(76,141,255,.2)}
+.tl .when{font-family:var(--mono);font-size:.72rem;color:var(--ink3);letter-spacing:.05em}
+.tl h4{font-weight:500;margin:6px 0 2px;font-size:1rem}
+.tl p{font-size:.88rem;color:var(--ink2)}
+
+/* contact */
+.contact{text-align:center;padding:140px 0 120px}
+.contact h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.contact p{color:var(--ink2);max-width:520px;margin:20px auto 34px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink3);font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  #globe{right:-30vw;opacity:.45;width:110vw;height:110vw}
+  .about{grid-template-columns:1fr;gap:36px}
+  .card,.card.wide{grid-column:span 12;flex-direction:column}
+  .card.wide .viz{min-height:250px;border-right:0;border-bottom:1px solid var(--line)}
+  .more{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr;gap:6px}
+  .tl{grid-template-columns:1fr 1fr;row-gap:28px}
+  section{padding:84px 0}
+}
+@media (max-width:520px){.wrap{padding:0 16px}.tl{grid-template-columns:1fr}.hero-meta{gap:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">Diaa<span>.</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#papers">Papers</a></li>
+    <li><a href="#path">Path</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>MBZUAI · Abu Dhabi &nbsp;·&nbsp; prev. MIT Senseable City Lab, AUS</div>
+    <h1>Diaa Addeen<br><em>Abuhani</em></h1>
+    <p class="lede">I build machine learning that reads the planet, from <b>orbit</b> down to the <b>street</b>. Right now I'm working on <span class="rotator" id="rot">latent world models for Earth observation</span>.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">Explore the work →</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=DsAer3wAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://github.com/Diaa340" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>300+</strong><span class="mono">citations</span></div>
+      <div><strong>15</strong><span class="mono">papers</span></div>
+      <div><strong>EO · VLMs · Cities</strong><span class="mono">research threads</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="mono" style="margin-bottom:16px">01 · About</div>
+      <h2 style="margin-bottom:28px">Models for a <em>living</em> planet.</h2>
+      <p>I'm a researcher at <b>MBZUAI</b> in Abu Dhabi, working on world models and decision models for Earth observation.</p>
+      <p>Before that I was a Research Fellow and Project Manager at the <b>MIT Senseable City Lab</b> and Senseable City Dubai, where I co-led Cooling Path and Re-leaf. Before MIT I spent four years as a research assistant at the <b>American University of Sharjah</b>, working on UAV, satellite and hyperspectral ML, and earned my BSc and MSc there.</p>
+      <p>The common thread: <b>learn useful representations of the physical world</b>, then use them to make decisions about it.</p>
+    </div>
+    <div class="themes reveal">
+      <div class="theme"><i>🛰️</i><div><h4>Earth observation</h4><span>Latent world models, long-horizon forecasting, decision models</span></div></div>
+      <div class="theme"><i>🌊</i><div><h4>Remote sensing</h4><span>Hyperspectral, UAV and satellite imagery for agriculture and cities</span></div></div>
+      <div class="theme"><i>🏙️</i><div><h4>Urban heat</h4><span>Shade-aware routing and the cooling power of trees</span></div></div>
+      <div class="theme"><i>🌳</i><div><h4>Biodiversity</h4><span>Unsupervised tree genus mapping from street-view imagery</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="margin-bottom:16px">02 · Selected work</div><h2>From orbit <em>to</em> street.</h2></div>
+      <p>Four projects that span my work, from planetary-scale forecasting down to a single shaded sidewalk.</p>
+    </div>
+
+    <div class="grid">
+      <!-- EO-JEPA -->
+      <article class="card wide reveal">
+        <div class="viz"><span class="tag">Latent rollout</span><canvas id="vJepa"></canvas></div>
+        <div class="body">
+          <span class="mono">MBZUAI · Earth observation · 2026</span>
+          <h3 style="margin-top:10px">EO-JEPA</h3>
+          <div class="sub">Learning long-horizon dynamics of Earth observation</div>
+          <p>EO-JEPA forecasts Sentinel-2 imagery with an <b>action-conditioned latent world model</b>. The weather is the action and the land surface is a latent state. The rollout stays in latent space, and pixels are decoded only at the output, so the model doesn't waste capacity on clouds or drift toward the seasonal average.</p>
+          <div class="stats">
+            <div><strong>+4.4</strong>ENS over the best learned model at 700 days</div>
+            <div><strong>+1.7</strong>ENS on Extreme Summer</div>
+            <div><strong>2×</strong>correlation with observed year-to-year change</div>
+          </div>
+          <div class="links">
+            <a href="https://mbzuai-oryx.github.io/EO-JEPA/" target="_blank" rel="noopener">Project page →</a>
+            <a href="https://github.com/mbzuai-oryx/EO-JEPA" target="_blank" rel="noopener">Code →</a>
+            <a href="https://huggingface.co/Diaa241/EO-JEPA" target="_blank" rel="noopener">Model →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- EO-Jev -->
+      <article class="card reveal">
+        <div class="viz"><span class="tag">P(answer | image, question)</span><svg id="vJev" viewBox="0 0 560 250" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="body">
+          <span class="mono">MBZUAI · Vision-language · 2026</span>
+          <h3 style="margin-top:10px">EO-Jev</h3>
+          <div class="sub">A decision model for Earth observation</div>
+          <p>EO-Jev adapts the decision model d3-flash to Earth observation. In <b>a single forward pass</b> it returns calibrated probabilities over candidate answers, so uncertain predictions can be thresholded or deferred. It is evaluated on 30 settings from 23 public benchmarks.</p>
+          <div class="stats">
+            <div><strong>26/30</strong>settings improved significantly</div>
+            <div><strong>20/28</strong>at or above the best EO specialist</div>
+            <div><strong>6.4×</strong>specialist throughput (median)</div>
+          </div>
+          <div class="links">
+            <a href="https://mbzuai-oryx.github.io/EO-Jev/" target="_blank" rel="noopener">Project page →</a>
+            <a href="https://arxiv.org/abs/2611.03371" target="_blank" rel="noopener">arXiv →</a>
+            <a href="https://github.com/mbzuai-oryx/EO-Jev" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cooling Path -->
+      <article class="card reveal">
+        <div class="viz"><span class="tag">Shortest vs coolest</span><svg id="vCool" viewBox="0 0 560 250" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="body">
+          <span class="mono">MIT Senseable City Lab · Dubai · 2025</span>
+          <h3 style="margin-top:10px">Cooling Path</h3>
+          <div class="sub">Comfortable routes in one of the world's hottest cities</div>
+          <p>Cooling Path compares the shortest and the coolest walking routes around Dubai's metro stations, across the seasons. Instead of a constant shade reward, it assigns <b>dynamic rewards</b> to building, tree and indoor shade, and it highlights how much indoor paths help.</p>
+          <div class="stats">
+            <div><strong>1.3%</strong>longer on average than the shortest path</div>
+            <div><strong>−8.8%</strong>sun exposure</div>
+          </div>
+          <div class="links">
+            <a href="https://senseable.mit.edu/cooling-path/" target="_blank" rel="noopener">Project page →</a>
+            <a href="https://doi.org/10.1016/j.compenvurbsys.2025.102337" target="_blank" rel="noopener">Paper →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Re-leaf -->
+      <article class="card wide reveal">
+        <div class="viz"><span class="tag">Unsupervised genus clusters</span><canvas id="vLeaf"></canvas></div>
+        <div class="body">
+          <span class="mono">MIT Senseable City Lab · Venice Architecture Biennale</span>
+          <h3 style="margin-top:10px">Re-leaf</h3>
+          <div class="sub">The cooling power of trees, and which trees a city has</div>
+          <p>Re-leaf uses thousands of thermal and RGB images from Amsterdam, Boston, Dubai, Los Angeles and Rome to show that different tree genera cool cities by different amounts. Because most cities have no tree inventory, we also built an <b>unsupervised AI framework</b>. It infers the distribution of tree genera from unlabeled street-view imagery and recovers Shannon and Simpson diversity indices. The project premiered at the 19th Venice Architecture Biennale.</p>
+          <div class="chips"><span>Scientific Reports 2026</span><span>Street-view imagery</span><span>BioCLIP · TaxaBind</span><span>Thermal imaging</span></div>
+          <div class="links">
+            <a href="https://senseable.mit.edu/re-leaf/" target="_blank" rel="noopener">Project page →</a>
+            <a href="https://arxiv.org/abs/2508.13814" target="_blank" rel="noopener">Paper →</a>
+            <a href="https://github.com/Diaa340/Releaf" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="more">
+      <a class="mini reveal" href="https://github.com/Diaa340/rare-attribute-drift" target="_blank" rel="noopener">
+        <span class="mono">Diffusion · editing</span><h4>KOALA ↗</h4>
+        <p>Why FLUX.2 [klein] edits lose rare attributes, and a tiny latent-anchoring adapter that keeps them.</p>
+      </a>
+      <a class="mini reveal" href="https://github.com/Diaa340/What-a-Multimodal-Model-Must-Fuse-and-What-Continual-Learners-Lose" target="_blank" rel="noopener">
+        <span class="mono">Multimodal theory</span><h4>What a multimodal model must fuse ↗</h4>
+        <p>An exact, training-free measure of how much a task needs cross-modal interaction, and what continual learners lose.</p>
+      </a>
+      <a class="mini reveal" href="https://arxiv.org/abs/2511.11418" target="_blank" rel="noopener">
+        <span class="mono">Generative models</span><h4>Low-bit, high-fidelity ↗</h4>
+        <p>Optimal-transport quantization for flow-matching models.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="papers" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="mono" style="margin-bottom:16px">03 · Publications</div><h2>Papers.</h2></div>
+      <p>Pulled from <a href="https://scholar.google.com/citations?user=DsAer3wAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>, plus EO-JEPA.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="eo">Earth observation</button>
+      <button data-f="urban">Urban</button>
+      <button data-f="ml">ML &amp; health</button>
+    </div>
+    <div class="pubs" id="pubs"></div>
+  </div>
+</section>
+
+<section id="path" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="mono" style="margin-bottom:16px">04 · Path</div><h2>Where I've <em>been</em>.</h2></div></div>
+    <div class="tl reveal">
+      <div class="now"><span class="when">now</span><h4>MBZUAI</h4><p>Earth observation world models and decision models, Abu Dhabi</p></div>
+      <div><span class="when">2024 → 2026</span><h4>MIT Senseable City Lab</h4><p>Research Fellow &amp; Project Manager, Senseable City Dubai</p></div>
+      <div><span class="when">2021 → 2025</span><h4>American University of Sharjah</h4><p>Research Assistant: UAV, satellite and hyperspectral ML</p></div>
+      <div><span class="when">2019 → 2025</span><h4>BSc CompE · MSc ML</h4><p>American University of Sharjah</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <div class="mono" style="margin-bottom:18px">05 · Contact</div>
+    <h2>Let's build something <em>useful</em>.</h2>
+    <p>I'm open to collaborations on Earth observation, trustworthy multimodal models and AI for climate-resilient cities.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/diaa-abuhani/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Diaa340" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=DsAer3wAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Diaa Addeen Abuhani</span><span>MBZUAI · Abu Dhabi</span></div></footer>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ---------- publications (from Google Scholar) ----------
+const ME='DA Abuhani';
+const PUBS=[
+ {y:2026,t:'EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation',a:'DA Abuhani, MA Abouelhadid, MA Munir, H Debary, FS Khan, S Khan',v:'Project page & code released',c:'eo',l:[['Page','https://mbzuai-oryx.github.io/EO-JEPA/'],['Code','https://github.com/mbzuai-oryx/EO-JEPA']]},
+ {y:2026,t:'EO-Jev: Decision Model for Earth Observation',a:'MA Abouelhadid†, DA Abuhani†, MA Munir, FS Khan, S Khan',v:'arXiv:2611.03371',c:'eo',l:[['arXiv','https://arxiv.org/abs/2611.03371'],['Page','https://mbzuai-oryx.github.io/EO-Jev/']]},
+ {y:2026,t:'Unsupervised mapping of urban tree diversity using spatially-aware visual clustering',a:'DA Abuhani, M Seccaroni, M Mazzarello, I Zualkernan, F Duarte, C Ratti',v:'Scientific Reports',c:'urban',l:[['Page','https://senseable.mit.edu/re-leaf/'],['arXiv','https://arxiv.org/abs/2508.13814']]},
+ {y:2026,t:'Exploring the Cooling Power of Trees Using Computer Vision',a:'M Klimenka, S Mora, DA Abuhani, L Norford, G Saurio, F Duarte, C Ratti',v:'',c:'urban',l:[['Page','https://senseable.mit.edu/re-leaf/']]},
+ {y:2026,t:'Recent advances in genetic algorithm-based feature selection: A comprehensive survey',a:'R Aldamani, M Aoudia, DA Abuhani, O Arif',v:'Swarm and Evolutionary Computation',c:'ml',n:10},
+ {y:2025,t:'Walking smart in the heat: A dynamic shade-oriented pathfinding approach to enhance pedestrian comfort in arid cities',a:'J Wen, DA Abuhani, M Mazzarello, F Duarte, L Norford, R Xu, NH Wong, C Ratti',v:'Computers, Environment and Urban Systems',c:'urban',n:26,l:[['Page','https://senseable.mit.edu/cooling-path/']]},
+ {y:2025,t:'Generative artificial intelligence for hyperspectral sensor data: a review',a:'DA Abuhani, I Zualkernan, R Aldamani, M Alshafai',v:'IEEE J-STARS',c:'eo',n:26},
+ {y:2025,t:'Floods’ impact on cities’ critical infrastructure: A case study on Dubai',a:'DA Abuhani, R Aldamani, I Zualkernan, R Alali, H Grover',v:'IEEE Access',c:'urban',n:13},
+ {y:2025,t:'Low-Bit, High-Fidelity: Optimal Transport Quantization for Flow Matching',a:'D Varam, DA Abuhani, I Zualkernan, R AlDamani, L Khalil',v:'arXiv:2511.11418',c:'ml',l:[['arXiv','https://arxiv.org/abs/2511.11418']]},
+ {y:2024,t:'LungVision: X-ray Imagery Classification for On-Edge Diagnosis Applications',a:'R Aldamani, DA Abuhani, T Shanableh',v:'Algorithms',c:'ml',n:10},
+ {y:2023,t:'Machine learning for precision agriculture using imagery from unmanned aerial vehicles (UAVs): A survey',a:'I Zualkernan, DA Abuhani, MH Hussain, J Khan, M ElMohandes',v:'Drones',c:'eo',n:122},
+ {y:2023,t:'Wireless capsule endoscopy image classification: An explainable AI approach',a:'D Varam, R Mitra, M Mkadmi, RA Riyas, DA Abuhani, S Dhou, A Alzaatreh',v:'IEEE Access',c:'ml',n:60},
+ {y:2023,t:'Crop and weed detection in sunflower and sugarbeet fields using single shot detectors',a:'DA Abuhani, MH Hussain, J Khan, M ElMohandes, I Zualkernan',v:'IEEE COINS',c:'eo',n:14},
+ {y:2023,t:'A light-weight cropland mapping model using satellite imagery',a:'MH Hussain, DA Abuhani, J Khan, M ElMohandes, I Zualkernan, T Ali',v:'Sensors',c:'eo',n:7},
+ {y:2023,t:'Detecting vitamin A deficiency in schoolchildren using an enhanced explainable machine learning model',a:'DA Abuhani, J Khan, H Sulieman',v:'ASET',c:'ml',n:7},
+];
+const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const pubsEl=document.getElementById('pubs');
+pubsEl.innerHTML=PUBS.map(p=>`<div class="pub" data-c="${p.c}"><div class="yr">${p.y}</div><div><h4>${esc(p.t)}</h4>
+  <div class="au">${esc(p.a).replace(ME,'<b>'+ME+'</b>')}</div>${p.v?`<div class="venue">${esc(p.v)}</div>`:''}</div>
+  <div class="pl">${p.n?`<span>${p.n} cites</span>`:''}${(p.l||[]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${k}</a>`).join('')}</div></div>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pub').forEach(r=>r.hidden=!(b.dataset.f==='all'||r.dataset.c===b.dataset.f));
+});
+
+// nav
+const nav = document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>30),{passive:true});
+
+// reveal
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// rotator
+const phrases=['latent world models for Earth observation','decision models for Earth observation','the coolest walk across Dubai','mapping urban trees without labels'];
+const rot=document.getElementById('rot'); let pi=0;
+if(!reduce) setInterval(()=>{
+  pi=(pi+1)%phrases.length; const target=phrases[pi]; let t=rot.textContent;
+  const del=setInterval(()=>{ t=t.slice(0,-2); rot.textContent=t||'​';
+    if(!t){clearInterval(del); let k=0; const add=setInterval(()=>{k+=2; rot.textContent=target.slice(0,k); if(k>=target.length)clearInterval(add)},28)} },18);
+},4200);
+
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
+const visible=new WeakMap();
+const vio=new IntersectionObserver(es=>es.forEach(e=>visible.set(e.target,e.isIntersecting)));
+function loop(el,fn){vio.observe(el);let t0=performance.now();const f=t=>{if(visible.get(el)!==false)fn((t-t0)/1000);if(!reduce)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+// ---------- hero globe ----------
+(()=>{
+  const c=document.getElementById('globe'); let ctx,W,H;
+  const resize=()=>{[ctx,W,H]=fit(c)}; resize(); addEventListener('resize',resize);
+  const N=3400, pts=[];
+  const land=(la,lo)=>Math.sin(lo*2.1+0.6)*Math.cos(la*3.0)+0.55*Math.sin(lo*4.7-la*2.3)+0.35*Math.cos(la*6.1+lo*1.3)>0.1;
+  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*2.39996;
+    const la=Math.asin(y), lo=th%(Math.PI*2); pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,land:land(la,lo),ph:Math.random()*6.28})}
+  const tilt=0.38;
+  loop(c,t=>{
+    ctx.clearRect(0,0,W,H); const R=Math.min(W,H)*0.4, cx=W/2, cy=H/2, a=t*0.12;
+    const g=ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*1.35); g.addColorStop(0,'rgba(76,141,255,.20)'); g.addColorStop(1,'rgba(76,141,255,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R*1.35,0,7); ctx.fill();
+    const sa=Math.sin(a), ca=Math.cos(a), st=Math.sin(tilt), ct=Math.cos(tilt);
+    for(const p of pts){
+      let x=p.x*ca-p.z*sa, z=p.x*sa+p.z*ca, y=p.y; const y2=y*ct-z*st, z2=y*st+z*ct;
+      if(z2<-0.05) continue;
+      const sx=cx+x*R, sy=cy-y2*R, sh=0.25+0.75*z2;
+      if(p.land){ const tw=0.75+0.25*Math.sin(t*1.5+p.ph);
+        ctx.fillStyle=`rgba(${Math.round(120+90*sh)},${Math.round(170+50*sh)},255,${Math.min(1,0.3+sh*tw)})`; ctx.fillRect(sx-1.3,sy-1.3,2.6,2.6)}
+      else { ctx.fillStyle=`rgba(60,100,200,${sh*0.35})`; ctx.fillRect(sx-.6,sy-.6,1.2,1.2)}
+    }
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(-0.5);
+    ctx.strokeStyle='rgba(143,208,255,.25)'; ctx.setLineDash([2,6]); ctx.beginPath(); ctx.ellipse(0,0,R*1.28,R*0.42,0,0,7); ctx.stroke(); ctx.setLineDash([]);
+    const oa=t*0.55, ox=Math.cos(oa)*R*1.28, oy=Math.sin(oa)*R*0.42, front=Math.sin(oa)>0;
+    if(front||Math.hypot(ox,oy)>R){
+      if(front){ctx.fillStyle='rgba(143,208,255,.10)'; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox*0.62-14,oy*0.62+10); ctx.lineTo(ox*0.62+14,oy*0.62-10); ctx.fill();}
+      ctx.fillStyle='#e8f0ff'; ctx.shadowColor='#8fd0ff'; ctx.shadowBlur=16; ctx.fillRect(ox-3,oy-3,6,6);
+      ctx.shadowBlur=0; ctx.fillStyle='#4c8dff'; ctx.fillRect(ox-11,oy-1.5,6,3); ctx.fillRect(ox+5,oy-1.5,6,3);
+    }
+    ctx.restore();
+  });
+})();
+
+// ---------- EO-JEPA: latent rollout ----------
+(()=>{
+  const c=document.getElementById('vJepa'); let ctx,W,H; const rs=()=>{[ctx,W,H]=fit(c)}; rs(); addEventListener('resize',rs);
+  const G=7; const val=(i,j,k,s)=>{const v=0.5+0.35*Math.sin(i*.9+j*.6+k*.5)+0.25*Math.cos(j*1.3-i*.4)-0.35*s; return Math.max(0,Math.min(1,v))};
+  // deep navy -> bright sky
+  const col=v=>`rgb(${Math.round(20+120*v)},${Math.round(40+170*v)},${Math.round(110+145*v)})`;
+  loop(c,t=>{
+    ctx.clearRect(0,0,W,H);
+    const steps=6, pad=26, cell=Math.min((W-pad*2)/(steps*G+(steps-1)*2.2),(H*0.4)/G), tile=cell*G, gap=cell*2.2;
+    const total=steps*tile+(steps-1)*gap, x0=(W-total)/2, yT=H*0.17, yL=yT+tile+H*0.17;
+    const drought=s=>Math.max(0,Math.sin((s/steps)*Math.PI*1.2+0.3))*Math.max(0,Math.sin(t*0.4));
+    const head=(t*0.9)%(steps+1.5);
+    ctx.textAlign='center';
+    for(let s=0;s<steps;s++){
+      const x=x0+s*(tile+gap), on=head>s, dr=drought(s), lx=x+tile/2;
+      ctx.strokeStyle='rgba(76,141,255,.4)'; ctx.lineWidth=1;
+      if(s<steps-1){ctx.beginPath();ctx.moveTo(lx+10,yL);ctx.lineTo(lx+tile+gap-10,yL);ctx.stroke();
+        if(on&&head<s+1.5){const p=Math.min(1,head-s);ctx.fillStyle='#8fd0ff';ctx.beginPath();ctx.arc(lx+10+p*(tile+gap-20),yL,2.5,0,7);ctx.fill()}}
+      ctx.fillStyle=on?'#4c8dff':'rgba(76,141,255,.22)'; ctx.beginPath(); ctx.arc(lx,yL,8,0,7); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='600 8px JetBrains Mono, monospace'; ctx.fillText('z'+s,lx,yL+3);
+      ctx.fillStyle=`rgba(207,228,255,${0.3+dr*0.7})`; ctx.font='10px JetBrains Mono, monospace'; ctx.fillText(dr>0.45?'☀ heat':'☁ wx',lx,yL+30);
+      ctx.strokeStyle='rgba(207,228,255,.25)'; ctx.beginPath(); ctx.moveTo(lx,yL+20); ctx.lineTo(lx,yL+11); ctx.stroke();
+      ctx.strokeStyle='rgba(170,200,255,.15)'; ctx.beginPath(); ctx.moveTo(lx,yT+tile+4); ctx.lineTo(lx,yL-10); ctx.stroke();
+      ctx.globalAlpha=s===0?1:(on?1:0.12);
+      for(let i=0;i<G;i++)for(let j=0;j<G;j++){ctx.fillStyle=col(val(i,j,s,dr)); ctx.fillRect(x+j*cell,yT+i*cell,cell-1,cell-1)}
+      ctx.globalAlpha=1;
+      ctx.fillStyle='rgba(163,179,207,.75)'; ctx.font='9px JetBrains Mono, monospace'; ctx.fillText(s===0?'observed':'t+'+(s*100)+'d',lx,yT-8);
+    }
+    ctx.textAlign='left'; ctx.fillStyle='rgba(102,120,154,.95)'; ctx.font='10px JetBrains Mono, monospace';
+    ctx.fillText('↑ decoded pixels   · latent rollout z → z′ conditioned on weather', 16, H-14);
+  });
+})();
+
+// ---------- EO-Jev: answer distribution ----------
+(()=>{
+  const svg=document.getElementById('vJev'), NS='http://www.w3.org/2000/svg';
+  const Qs=[{q:'Q: Is there a flooded road?',a:['yes','no'],p:[.91,.09]},
+            {q:'Q: Scene type?',a:['airport','port','industrial','residential'],p:[.07,.71,.17,.05]},
+            {q:'Q: Damage level of building?',a:['none','minor','major','destroyed'],p:[.12,.38,.34,.16]}];
+  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  let qi=0;
+  function draw(){
+    svg.innerHTML=''; const Q=Qs[qi], P=Q.p, n=Q.a.length, bw=Math.min(90,360/n), x0=280-(n*(bw+14))/2;
+    const t=mk('text',{x:28,y:64,fill:'#e8f0ff','font-family':'Space Grotesk','font-size':17}); t.textContent=Q.q;
+    const mx=Math.max(...P);
+    Q.a.forEach((a,i)=>{
+      const h=P[i]*130, x=x0+i*(bw+14), y=212-h, top=P[i]===mx;
+      const r=mk('rect',{x,y:212,width:bw,height:0,rx:5,fill:top?'#4c8dff':'rgba(143,208,255,.22)'});
+      r.style.transition='all .9s cubic-bezier(.2,.8,.2,1)'; requestAnimationFrame(()=>requestAnimationFrame(()=>{r.setAttribute('y',y);r.setAttribute('height',h)}));
+      const l=mk('text',{x:x+bw/2,y:232,fill:'#a3b3cf','font-family':'JetBrains Mono','font-size':11,'text-anchor':'middle'}); l.textContent=a;
+      const v=mk('text',{x:x+bw/2,y:y-8,fill:top?'#8fd0ff':'#66789a','font-family':'JetBrains Mono','font-size':11,'text-anchor':'middle'}); v.textContent=P[i].toFixed(2);
+    });
+    const conf=mx>=.6, b=mk('text',{x:532,y:64,'text-anchor':'end',fill:conf?'#8fd0ff':'#6f74f0','font-family':'JetBrains Mono','font-size':11}); b.textContent=conf?'✓ answer':'⟳ defer';
+    mk('line',{x1:28,x2:532,y1:212,y2:212,stroke:'rgba(170,200,255,.2)'});
+    const th=212-0.6*130; mk('line',{x1:28,x2:532,y1:th,y2:th,stroke:'rgba(207,228,255,.45)','stroke-dasharray':'4 5'});
+    const tt=mk('text',{x:30,y:th-6,fill:'rgba(207,228,255,.75)','font-family':'JetBrains Mono','font-size':10}); tt.textContent='threshold τ=0.6';
+  }
+  draw(); if(!reduce) setInterval(()=>{qi=(qi+1)%Qs.length;draw()},3200);
+})();
+
+// ---------- Cooling Path ----------
+(()=>{
+  const svg=document.getElementById('vCool'), NS='http://www.w3.org/2000/svg';
+  const mk=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const defs=mk('defs',{}); const f=mk('filter',{id:'blur'},defs); mk('feGaussianBlur',{stdDeviation:8},f);
+  const cols=7, rows=3, bw=58, bh=46, gx=20, ox=26, oy=22; let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  mk('circle',{cx:300,cy:115,r:90,fill:'rgba(207,228,255,.07)',filter:'url(#blur)'});
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const x=ox+c*(bw+gx), y=oy+r*(bh+gx), hgt=rnd();
+    mk('rect',{x:x+8,y:y+8,width:bw,height:bh,fill:`rgba(0,5,20,${0.35+hgt*0.5})`,rx:3});
+    mk('rect',{x,y,width:bw,height:bh,rx:3,fill:`rgba(120,160,230,${0.06+hgt*0.08})`,stroke:'rgba(170,200,255,.12)'});
+  }
+  for(let i=0;i<26;i++){const c=Math.floor(rnd()*cols), r=Math.floor(rnd()*(rows+1)); const x=ox+c*(bw+gx)+rnd()*bw, y=oy+r*(bh+gx)-gx/2;
+    mk('circle',{cx:x,cy:y,r:5+rnd()*3,fill:'rgba(111,116,240,.55)'})}
+  const A=[ox-6], B=[ox+cols*(bw+gx)-gx+6], yMid=oy+bh+gx/2, xs=c=>ox+c*(bw+gx)-gx/2;
+  const short=`M${A[0]} ${yMid} L${B[0]} ${yMid}`;
+  const shady=`M${A[0]} ${yMid} L${xs(1)} ${yMid} L${xs(1)} ${oy+2*(bh+gx)-gx/2} L${xs(4)} ${oy+2*(bh+gx)-gx/2} L${xs(4)} ${yMid} L${xs(5)} ${yMid} L${xs(5)} ${oy-gx/2+6} L${xs(7)} ${oy-gx/2+6} L${xs(7)} ${yMid} L${B[0]} ${yMid}`;
+  const p1=mk('path',{d:short,fill:'none',stroke:'#cfe4ff','stroke-width':2,'stroke-dasharray':'6 6','stroke-linecap':'round',opacity:.5});
+  const p2=mk('path',{d:shady,fill:'none',stroke:'#4c8dff','stroke-width':3.4,'stroke-linejoin':'round','stroke-linecap':'round'});
+  const L=p2.getTotalLength(); p2.style.strokeDasharray=L; p2.style.strokeDashoffset=L;
+  const walker=mk('circle',{r:5,fill:'#e8f0ff',stroke:'#4c8dff','stroke-width':2});
+  mk('circle',{cx:A[0],cy:yMid,r:6,fill:'#8fd0ff'}); mk('circle',{cx:B[0],cy:yMid,r:6,fill:'#8fd0ff'});
+  const lab=(x,y,t,c)=>{const e=mk('text',{x,y,fill:c,'font-family':'JetBrains Mono','font-size':10});e.textContent=t};
+  lab(ox,240,'— coolest','#7aa9ff'); lab(ox+86,240,'- - shortest','#a3b3cf'); lab(ox+196,240,'● trees','#6f74f0'); lab(400,240,'Ⓜ metro → destination','#8fd0ff');
+  loop(svg,t=>{const k=(t*0.18)%1.25, p=Math.min(1,k); p2.style.strokeDashoffset=L*(1-p);
+    const pt=p2.getPointAtLength(L*p); walker.setAttribute('cx',pt.x); walker.setAttribute('cy',pt.y); p1.style.strokeDashoffset=-t*20;});
+})();
+
+// ---------- Re-leaf: clusters ----------
+(()=>{
+  const c=document.getElementById('vLeaf'); let ctx,W,H; const rs=()=>{[ctx,W,H]=fit(c)}; rs(); addEventListener('resize',rs);
+  const palette=['#4c8dff','#8fd0ff','#6f74f0','#2f5fd0','#b9d6ff','#5fb0e8'];
+  const K=6, centers=Array.from({length:K},(_,k)=>({x:0.15+0.7*((k*0.37+0.11)%1),y:0.2+0.6*((k*0.61+0.3)%1)}));
+  const pts=Array.from({length:240},(_,i)=>{const k=i%K, a=Math.random()*6.28, r=Math.random()**.6*0.11;
+    return {k,sx:Math.random(),sy:Math.random(),tx:centers[k].x+Math.cos(a)*r,ty:centers[k].y+Math.sin(a)*r*1.3,out:Math.random()<0.06}});
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  loop(c,t=>{
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(170,200,255,.05)'; ctx.lineWidth=1;
+    for(let x=0;x<W;x+=46){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    for(let y=0;y<H;y+=46){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    const cyc=(t*0.16)%1, ph=cyc<0.15?0:cyc<0.6?ease((cyc-0.15)/0.45):cyc<0.88?1:1-ease((cyc-0.88)/0.12);
+    for(const p of pts){
+      const x=(p.sx+(p.tx-p.sx)*ph)*W, y=(p.sy+(p.ty-p.sy)*ph)*H;
+      ctx.fillStyle=ph>0.55?(p.out?'#3a4a68':palette[p.k]):'rgba(163,179,207,.55)';
+      ctx.beginPath(); ctx.arc(x,y,p.out&&ph>.55?2:3,0,7); ctx.fill();
+      if(p.out&&ph>0.8){ctx.strokeStyle='rgba(207,228,255,.5)';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.stroke()}
+    }
+    if(ph>0.75){ctx.globalAlpha=(ph-0.75)*4;
+      centers.forEach((cc,k)=>{ctx.strokeStyle=palette[k];ctx.setLineDash([3,4]);ctx.beginPath();ctx.ellipse(cc.x*W,cc.y*H,0.13*W,0.16*H,0,0,7);ctx.stroke();ctx.setLineDash([])});
+      ctx.globalAlpha=1}
+    ctx.fillStyle='rgba(163,179,207,.85)'; ctx.font='10px JetBrains Mono, monospace'; ctx.textAlign='right';
+    ctx.fillText(ph<0.3?'unlabeled street-view tree crops':ph<0.95?'spatially aware clustering → genera':'H′ Shannon · D Simpson',W-16,H-16);
+  });
+})();
+})();
+</script>
+</body>
+</html>
